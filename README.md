@@ -11,7 +11,7 @@ Skill para o Claude que assiste a pregações no YouTube, pelo Chrome da própri
 
 Peça ao Claude:
 
-> Instale a skill de https://github.com/mjads-automacoes/skill-analyst e comece a usá-la.
+> Instale a skill de https://github.com/mjads-automacoes/skill-analyst/tree/main e comece a usá-la.
 
 **Instruções para o Claude que receber esse pedido:** a skill é a pasta `.claude/skills/mentor-de-pregacao`.
 - **Claude Code:** copie a pasta para `~/.claude/skills/mentor-de-pregacao`. Se já existir uma lá, mostre à pessoa e pergunte antes de substituir.
