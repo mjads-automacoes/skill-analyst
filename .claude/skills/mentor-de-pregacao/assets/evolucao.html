@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Evolução no púlpito</title>
+<meta name="claude:search" content="Página de acompanhamento da evolução de um pregador: nota geral ao longo do tempo, notas por critério, metas em aberto e pregações analisadas. Histórico e painel de oratória.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Spectral:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf4);--mid:light-dark(#5b5a63,#a9a8b8);--line:light-dark(#dcdce4,#2b2d40);--acc:light-dark(#1d2bd8,#98a2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#1d2bd8;color:#fff;padding:36px 0 28px}
+header>div,main{max-width:920px;margin:auto;padding-inline:20px}
+h1,h2,.nota{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,7vw,48px)}h2{font-size:26px;margin:44px 0 14px}
+header p{margin:8px 0 0}
+.topo{display:flex;gap:24px;align-items:end;margin-top:24px;flex-wrap:wrap}.nota{font-size:72px}
+svg{display:block;width:100%;height:190px;margin-top:28px}
+.c{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.b{height:10px;background:var(--line)}.b i{display:block;height:100%;background:var(--acc)}
+.c span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.c{grid-template-columns:minmax(0,1fr) 6.5em}.b{grid-row:2;grid-column:1/-1}}
+article{padding:14px 0;border-bottom:1px solid var(--line)}article p{margin:4px 0 0}
+small{color:var(--mid);font-size:14px}a{color:var(--acc)}
+</style></head><body>
+<header><div><h1 id="nome"></h1><p id="sub"></p><div class="topo"><div class="nota" id="geral"></div><p id="muda"></p></div></div></header>
+<main><svg id="graf" role="img" aria-label="Nota geral de cada pregação"></svg><div id="corpo"></div></main>
+<script>
+{
+const PERFIL=/*PERFIL*/null;
+const TODAS=[
+/*PROXIMA*/
+];
+// Refazer a análise do mesmo trecho substitui a anterior.
+const A=[...TODAS.reduce((m,x)=>{const k=x.video+'|'+(x.trecho||'');m.delete(k);return m.set(k,x)},new Map()).values()];
+const N={abertura:'Abertura',estrutura:'Estrutura',clareza:'Clareza',aplicacao_conclusao:'Aplicação e conclusão',ritmo:'Ritmo',expressividade_vocal:'Expressividade vocal',diccao:'Dicção',fluencia:'Fluência',postura_movimento:'Postura e movimento',gestos_olhar:'Gestos e olhar'};
+const $=i=>document.getElementById(i),f=n=>n==null?'—':n.toFixed(1).replace('.',','),dt=d=>d.split('-').reverse().join('/');
+const el=(t,p,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;p.append(e);return e};
+const u=A.at(-1),ant=A.at(-2),corpo=$('corpo');
+$('nome').textContent='Evolução de '+PERFIL.nome;
+$('sub').textContent=u?A.length+(A.length>1?' pregações analisadas':' pregação analisada')+', desde '+dt(PERFIL.desde):'A primeira análise aparecerá aqui.';
+if(!u)$('graf').remove();else{
+ $('geral').textContent=f(u.geral);
+ const d=ant?u.geral-ant.geral:0;
+ $('muda').textContent=ant?(Math.abs(d)<.05?'Igual à anterior':(d>0?'Subiu ':'Caiu ')+f(Math.abs(d))+' desde a anterior'):'Nota geral, ponto de partida';
+ const g=$('graf'),desenha=()=>{const w=g.clientWidth,x=i=>A.length<2?w/2:26+i*(w-52)/(A.length-1),y=n=>160-n*13;
+  let s=`<line x1="0" x2="${w}" y1="160" y2="160" stroke="var(--line)"/><polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${A.map((a,i)=>x(i)+','+y(a.geral)).join(' ')}"/>`;
+  const p=Math.ceil(A.length/Math.max(1,Math.floor(w/64)));
+  A.forEach((a,i)=>{s+=`<circle cx="${x(i)}" cy="${y(a.geral)}" r="5" fill="var(--acc)"/>`;if((A.length-1-i)%p==0)s+=`<text x="${x(i)}" y="${y(a.geral)-12}" text-anchor="middle" font-size="14" fill="currentColor">${f(a.geral)}</text><text x="${x(i)}" y="180" text-anchor="middle" font-size="13" fill="var(--mid)">${dt(a.data.slice(5))}</text>`});
+  g.innerHTML=s};
+ const ro=new ResizeObserver(desenha);ro.observe(g);
+ el('h2',corpo,'Metas para a próxima pregação');
+ u.prioridades.forEach(p=>{const a=el('article',corpo);el('strong',a,p.titulo);el('p',a,p.meta)});
+ el('h2',corpo,'Notas por critério');
+ for(const k in N){const r=el('div',corpo,null,'c'),n=u.notas[k],q=ant?.notas[k];el('span',r,N[k]);const b=el('div',r,null,'b');el('i',b).style.width=(n??0)*10+'%';
+  el('span',r,n==null?'não avaliável':f(n)+(q!=null&&q!==n?` (${n>q?'+':'−'}${f(Math.abs(n-q))})`:''))}
+ el('h2',corpo,'Pregações analisadas');
+ [...A].reverse().forEach(x=>{const a=el('article',corpo),l=el('a',a,x.titulo);l.href='https://youtu.be/'+encodeURIComponent(x.video);el('p',a,dt(x.data)+' · nota '+f(x.geral));
+  (x.anteriores||[]).forEach(p=>el('small',el('p',a),p.titulo+': '+p.situacao));
+  (x.estudos||[]).forEach(v=>{const p=el('p',a);el('small',p,'Estudo: ');const h=el('a',p,v.titulo);h.href='https://youtu.be/'+encodeURIComponent(v.id)})});
+}}
+</script></body></html>
