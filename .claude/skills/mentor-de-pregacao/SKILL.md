@@ -48,12 +48,14 @@ Rode `info` antes. Se a gravação for o culto inteiro (em geral, mais de 60 min
 
 **Se falhar,** diga a causa real e não invente análise:
 - **Vídeo recusado:** o Google só aceita vídeo **público**. Explique como mudar em YouTube Studio > Conteúdo > Visibilidade, e lembre que público significa visível a todos. A decisão é da pessoa. Transmissão ao vivo precisa ter terminado.
+- **Modelo congestionado:** ele já espera e tenta sozinho. Se desistir, use `--modelo gemini-3.6-flash` em todos os comandos e registre em "Limites" o modelo usado. Evite o `flash-lite`: em teste, omitiu mais fala.
 - **Cota esgotada:** a gratuita é renovada à meia-noite do horário do Pacífico (EUA). O que já foi visto está salvo.
 
 ## 4. Julgar
 
 1. Leia `transcricao.txt` por inteiro. Dela saem estrutura, clareza e aplicação, por sua própria leitura.
 2. Leia `medidas.json` e `observacoes.json`. As observações do Gemini são **testemunho, não veredito**: descarte as vagas, as contraditórias e as que a transcrição desmente.
+   Trechos em `possivel_omissao_ou_pausa_longa` podem ter fala que o Gemini pulou: confira-os antes de criticar pausa, ritmo ou estrutura ali.
 3. Dê as notas por `references/rubrica.md`.
 4. **Confira as provas:** antes de escrever, reveja os momentos que sustentam cada prioridade e os principais elogios (até 10 por chamada):
    ```bash

@@ -266,6 +266,11 @@ def assistir(o):
     m["cobertura_da_transcricao_pct"] = round(min(1, coberto) * 100)
     if coberto < .6:
         m["alerta"] = "A transcrição cobre pouco do trecho: pode haver música, outra voz ou omissão do Gemini."
+    # Fala lenta demais num segmento longo costuma ser texto que o Gemini pulou.
+    ralos = [f"{hms(i['inicio'])} a {hms(i['fim'])}" for i in tr if i["fim"] - i["inicio"] >= 20
+             and len(i["texto"].split()) / (i["fim"] - i["inicio"]) < 1.1]
+    if ralos:
+        m["possivel_omissao_ou_pausa_longa"] = ralos
     if fora:
         m["tempos_impossiveis_descartados"] = fora
     grava = lambda f, t: (pasta / f).write_text(t, encoding="utf-8")
