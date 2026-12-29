@@ -31,7 +31,7 @@ python3 "SKILL/scripts/gemini.py" testar
 ```
 
 - **`CHAVE OK`:** não mostre o passo a passo; siga.
-- **`SEM CHAVE`:** cumprimente pelo nome e apresente, na mesma resposta, o passo a passo de `references/chave.md`. Depois abra a janela segura como descrito ali. **Nunca peça nem aceite a chave como mensagem.**
+- **`SEM CHAVE`:** cumprimente pelo nome e apresente, na mesma resposta, o passo a passo de `references/chave.md`. Espere a pessoa avisar que salvou e teste de novo. **Nunca peça nem aceite a chave como mensagem.**
 
 Com a chave ativa, crie a página de evolução (etapa 7) e pergunte em uma linha a tradição da igreja, o estilo de pregação e o que mais a incomoda ao se assistir. São respostas opcionais: não trave a análise por elas.
 

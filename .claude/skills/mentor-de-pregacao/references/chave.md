@@ -8,7 +8,14 @@
 > 2. Aceite os termos, se aparecerem. O Google costuma criar uma chave inicial sozinho.
 > 3. Se não houver nenhuma, toque em **Create API key** (Criar chave de API). Se pedir um projeto, use o padrão ou crie um.
 > 4. Copie a chave. **Não ative faturamento:** o plano gratuito basta para começar.
-> 5. Volte aqui e cole a chave **na janela segura que vou abrir**, nunca como mensagem.
+> 5. No navegador (o app do celular não salva este tipo de chave), abra esta sessão em **claude.ai/code**. No menu do ambiente, na barra de título, toque em **Edit** e procure **Network secrets**.
+> 6. Adicione um segredo com estes dados e salve:
+>    - Nome: `Chave do Gemini`
+>    - Host: `generativelanguage.googleapis.com`
+>    - Header: `x-goog-api-key`
+>    - Prefixo: vazio
+>    - Valor: a sua chave
+> 7. Volte aqui e escreva **"chave salva"**. Nunca cole a chave na conversa.
 >
 > **Antes de aceitar, saiba:**
 > - O vídeo precisa estar **público** no YouTube. Não listado e privado não funcionam.
@@ -18,17 +25,12 @@
 
 As telas do Google mudam. Se a pessoa se perder, peça que descreva o que vê, sem mostrar a chave, e consulte https://ai.google.dev/gemini-api/docs/api-key.
 
-## Abrir a janela segura
+## Por que não usar a janela do chat
 
-Se a ferramenta `request_credential` existir, chame-a logo após o passo a passo, na mesma resposta, com:
+A ferramenta `request_credential` **não aceita** o cabeçalho `x-goog-api-key`, o único documentado pelo Gemini para esta análise. Não a chame para este host nem salve a chave como `Authorization: Bearer`.
 
-- `host`: `generativelanguage.googleapis.com`
-- `header_name`: `x-goog-api-key` (sem `prefix`)
-- `display_name`: `Chave do Gemini`
-- `reason`: `A skill usa o Gemini para assistir às pregações.`
+A chave fica no cofre do ambiente e é acrescentada aos pedidos pela rede: você nunca a vê. Diga que ela vale para todas as sessões nesse ambiente. Se ele for compartilhado com outras pessoas, avise que as sessões delas também usarão a chave.
 
-A chave vai para o cofre do ambiente e é acrescentada aos pedidos pela rede: você nunca a vê. Diga que ela vale para as próximas sessões nesse ambiente. Se ele for compartilhado com outras pessoas, avise que as sessões delas também usarão a chave.
+Quando a pessoa avisar que salvou, rode `gemini.py testar`. Se ainda disser `SEM CHAVE`, espere um minuto e tente mais uma vez. Persistindo, confira com ela host, cabeçalho e prefixo vazio.
 
-Depois de salva, rode `gemini.py testar`. Se ainda disser `SEM CHAVE`, espere um minuto e tente mais uma vez: chaves novas demoram a ativar.
-
-**Se a pessoa recusar a janela,** não insista. **Se a ferramenta não existir,** indique: menu do ambiente na barra de título da sessão > Edit > Network secrets, com o mesmo host e cabeçalho. **Se a pessoa colar a chave na conversa,** não a use nem a repita: peça que a apague no Google, crie outra e use a janela.
+**Se Network secrets não aparecer,** consulte a documentação do ambiente antes de orientar outro caminho. **Se a pessoa colar a chave na conversa,** não a use nem a repita: peça que a apague no Google e crie outra.
