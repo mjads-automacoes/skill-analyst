@@ -1,13 +1,13 @@
 # Mentor de Pregação
 
-Skill para o Claude que analisa pregações a partir de um link público do YouTube: oratória, voz, dicção, ritmo, postura, gestos, olhar e estrutura da mensagem.
+Skill para o Claude que analisa pregações em vídeo: oratória, voz, dicção, ritmo, postura, gestos, olhar e estrutura da mensagem.
 
 ## Como usar
 
 1. Em [claude.ai/code](https://claude.ai/code), no site ou no app, abra uma sessão com este repositório.
-2. Envie o link da pregação ou escreva `/mentor-de-pregacao`.
-3. No primeiro uso, diga o seu nome e siga o passo a passo da chave gratuita do Gemini. A chave é salva nas configurações do ambiente, pelo navegador, nunca na conversa.
+2. Escreva `/mentor-de-pregacao` e diga o seu nome.
+3. Envie o vídeo por link do Google Drive, com acesso "Qualquer pessoa com o link".
 
-O vídeo precisa ser público. No plano gratuito, o Google pode usar o conteúdo enviado para melhorar os produtos dele.
+Nesse caminho não há chave nem API externa: o Claude examina as imagens, e a transcrição roda na própria sessão. O YouTube bloqueia o download na nuvem; se você só tiver o link de um vídeo público de lá, a skill oferece o Gemini, que exige chave gratuita e tem cota diária.
 
-O histórico de cada pregador fica numa página privada da conta de quem usa. Não grave avaliações nem chaves neste repositório.
+O histórico de cada pregador fica numa página privada da conta de quem usa. Não grave vídeos, avaliações nem chaves neste repositório.

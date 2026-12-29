@@ -32,7 +32,7 @@ const TODAS=[
 /*PROXIMA*/
 ];
 // Refazer a análise do mesmo trecho substitui a anterior.
-const A=[...TODAS.reduce((m,x)=>{const k=x.video+'|'+(x.trecho||'');m.delete(k);return m.set(k,x)},new Map()).values()];
+const A=[...TODAS.reduce((m,x)=>{const k=(x.video||x.titulo)+'|'+(x.trecho||'');m.delete(k);return m.set(k,x)},new Map()).values()];
 const N={abertura:'Abertura',estrutura:'Estrutura',clareza:'Clareza',aplicacao_conclusao:'Aplicação e conclusão',ritmo:'Ritmo',expressividade_vocal:'Expressividade vocal',diccao:'Dicção',fluencia:'Fluência',postura_movimento:'Postura e movimento',gestos_olhar:'Gestos e olhar'};
 const $=i=>document.getElementById(i),f=n=>n==null?'—':n.toFixed(1).replace('.',','),dt=d=>d.split('-').reverse().join('/');
 const el=(t,p,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;p.append(e);return e};
@@ -55,7 +55,7 @@ if(!u)$('graf').remove();else{
  for(const k in N){const r=el('div',corpo,null,'c'),n=u.notas[k],q=ant?.notas[k];el('span',r,N[k]);const b=el('div',r,null,'b');el('i',b).style.width=(n??0)*10+'%';
   el('span',r,n==null?'não avaliável':f(n)+(q!=null&&q!==n?` (${n>q?'+':'−'}${f(Math.abs(n-q))})`:''))}
  el('h2',corpo,'Pregações analisadas');
- [...A].reverse().forEach(x=>{const a=el('article',corpo),l=el('a',a,x.titulo);l.href='https://youtu.be/'+encodeURIComponent(x.video);el('p',a,dt(x.data)+' · nota '+f(x.geral));
+ [...A].reverse().forEach(x=>{const a=el('article',corpo),l=el(x.video?'a':'strong',a,x.titulo);if(x.video)l.href='https://youtu.be/'+encodeURIComponent(x.video);el('p',a,dt(x.data)+' · nota '+f(x.geral));
   (x.anteriores||[]).forEach(p=>el('small',el('p',a),p.titulo+': '+p.situacao));
   (x.estudos||[]).forEach(v=>{const p=el('p',a);el('small',p,'Estudo: ');const h=el('a',p,v.titulo);h.href='https://youtu.be/'+encodeURIComponent(v.id)})});
 }}
