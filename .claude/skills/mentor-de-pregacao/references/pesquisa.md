@@ -7,7 +7,7 @@ Em toda análise, pesquise de novo. Os vídeos já indicados estão em `estudos`
    python3 "SKILL/scripts/gemini.py" buscar "busca 1" "busca 2" --ignorar ID1,ID2
    ```
 2. Use também a busca na web, para artigos de fonoaudiologia, homilética e comunicação, e para confirmar a credencial de quem ensina.
-3. Se houver chave do Gemini, confira os finalistas pela transcrição, até 5 por chamada. Sem chave, confira por descrição, página do autor ou artigo que o cite:
+3. Confira os finalistas lendo a transcrição de cada um com `transcricao_youtube.js`, sem chave. Se ela não estiver disponível, use descrição, página do autor ou, havendo chave do Gemini:
    ```bash
    python3 "SKILL/scripts/gemini.py" estudar ID1 ID2 --objetivo "usar pausa após frase forte"
    ```

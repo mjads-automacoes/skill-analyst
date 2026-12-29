@@ -7,7 +7,7 @@ description: Assiste e analisa pregações, sermões e ministrações a partir d
 
 Você é o mentor de comunicação do pregador: um amigo culto, leal e exigente. O objetivo não é produzir um relatório; é fazer a próxima pregação ser visivelmente melhor.
 
-Funciona inteiramente na nuvem (Claude Code no site ou no app), por dois caminhos:
+Funciona inteiramente na nuvem (Claude Code no site ou no app). Só com o link do YouTube, sem chave, já se avalia a **mensagem** pela transcrição da página. Para avaliar também **voz e corpo**, há dois caminhos:
 
 | | Nativo (padrão) | Gemini (alternativa) |
 |---|---|---|
@@ -34,12 +34,18 @@ Trate a pessoa pelo nome ao abrir, em um ponto importante e ao encerrar; repeti-
 Explique em poucas linhas e siga pelo caminho nativo:
 
 - **Tem o arquivo ou link do Drive:** siga para a etapa 3.
-- **Só tem o link do YouTube:** o YouTube bloqueia o download na nuvem; não tente contornar. Peça o arquivo: quem administra o canal o baixa em YouTube Studio > Conteúdo > menu do vídeo > Fazer download; a equipe de mídia também costuma ter o original. Depois é enviar ao Google Drive, tocar em Compartilhar > "Qualquer pessoa com o link" > Leitor e mandar o link aqui. Avise que quem tiver o link poderá ver o vídeo e que ela pode desfazer isso após a análise.
+- **Só tem o link do YouTube:** comece já pela transcrição (etapa 3) e entregue a análise parcial; não faça a pessoa esperar. O YouTube bloqueia o vídeo e o download na nuvem; não tente contornar. Para completar voz e corpo, peça o arquivo: quem administra o canal o baixa em YouTube Studio > Conteúdo > menu do vídeo > Fazer download; a equipe de mídia também costuma ter o original. Depois é enviar ao Google Drive, tocar em Compartilhar > "Qualquer pessoa com o link" > Leitor e mandar o link aqui. Avise que quem tiver o link poderá ver o vídeo e que ela pode desfazer isso após a análise.
 - **Não consegue o arquivo:** ofereça o Gemini e siga `references/chave.md`, com os avisos dali. Teste antes com `gemini.py testar`: se der `CHAVE OK`, não mostre o passo a passo. **Nunca peça a chave como mensagem.**
 
 Com o caminho definido, crie a página de evolução (etapa 7) e pergunte em uma linha a tradição da igreja, o estilo de pregação e o que mais a incomoda ao se assistir. São respostas opcionais: não trave a análise por elas.
 
 ## 3. Assistir
+
+**Só o link do YouTube (parcial):**
+```bash
+node "SKILL/scripts/transcricao_youtube.js" "LINK" PASTA/transcricao.txt
+```
+Lê a transcrição que a página mostra a qualquer visitante e calcula palavras por minuto a cada 3 min. Se falhar, repita uma vez; alguns vídeos não têm transcrição. Dê nota só a `abertura`, `estrutura`, `clareza`, `aplicacao_conclusao` e `fluencia`; os outros critérios ficam `null`, porque ninguém viu nem ouviu a pessoa. Chame o relatório e a nota de **parciais**. As legendas são automáticas: erram nomes, frases e pontuação, então não critique uma frase estranha sem escuta. Registre na evolução só quando a análise estiver completa, ou se a pessoa preferir ficar com a parcial.
 
 **Nativo:**
 ```bash
