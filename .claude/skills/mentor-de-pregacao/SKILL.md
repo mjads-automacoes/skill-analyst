@@ -49,6 +49,7 @@ Rode `info` antes. Se a gravação for o culto inteiro (em geral, mais de 60 min
 **Se falhar,** diga a causa real e não invente análise:
 - **Vídeo recusado:** o Google só aceita vídeo **público**. Explique como mudar em YouTube Studio > Conteúdo > Visibilidade, e lembre que público significa visível a todos. A decisão é da pessoa. Transmissão ao vivo precisa ter terminado.
 - **Modelo congestionado:** ele já espera e tenta sozinho. Se desistir, use `--modelo gemini-3.6-flash` em todos os comandos e registre em "Limites" o modelo usado. Evite o `flash-lite`: em teste, omitiu mais fala.
+- **Bloqueio por direitos autorais:** leituras e canções podem acioná-lo. A skill divide o trecho e lista em `medidas.json` o que não pôde ver: declare isso em "Limites".
 - **Cota esgotada:** a gratuita é renovada à meia-noite do horário do Pacífico (EUA). O que já foi visto está salvo.
 
 ## 4. Julgar
@@ -62,6 +63,8 @@ Rode `info` antes. Se a gravação for o culto inteiro (em geral, mais de 60 min
    python3 "SKILL/scripts/gemini.py" conferir "LINK" --momentos momentos.json
    ```
    com `[{"id": 1, "minuto": "00:41:20", "pergunta": "Para onde a pessoa olha enquanto fala?"}]`. Faça pergunta neutra, que não sugira a resposta. O que não se confirmar **sai do relatório**, e a nota correspondente é revista.
+
+   A conferência também erra, sobretudo em hesitações de um instante. Se ela contradisser a transcrição, o caso é **incerto**: não o use em nota nem em prioridade; no máximo, liste-o em "Escute você mesmo".
 
 Limites a respeitar:
 - O Gemini vê cerca de um quadro por segundo: gestos muito rápidos podem escapar.
