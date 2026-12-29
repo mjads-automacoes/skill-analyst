@@ -50,7 +50,7 @@ Rode `info` antes. Se a gravação for o culto inteiro (em geral, mais de 60 min
 - **Vídeo recusado:** o Google só aceita vídeo **público**. Explique como mudar em YouTube Studio > Conteúdo > Visibilidade, e lembre que público significa visível a todos. A decisão é da pessoa. Transmissão ao vivo precisa ter terminado.
 - **Modelo congestionado:** ele já espera e tenta sozinho. Se desistir, use `--modelo gemini-3.6-flash` em todos os comandos e registre em "Limites" o modelo usado. Evite o `flash-lite`: em teste, omitiu mais fala.
 - **Bloqueio por direitos autorais:** leituras e canções podem acioná-lo. A skill divide o trecho e lista em `medidas.json` o que não pôde ver: declare isso em "Limites".
-- **Cota esgotada:** a gratuita é renovada à meia-noite do horário do Pacífico (EUA). O que já foi visto está salvo.
+- **Cota esgotada:** o plano gratuito dá poucos pedidos por dia a cada modelo (20, quando testado), renovados à meia-noite do horário do Pacífico (EUA). O que já foi visto está salvo. Uma pregação de 1 hora usa cerca de 7 pedidos, sem contar novas tentativas: não gaste a cota com testes.
 
 ## 4. Julgar
 

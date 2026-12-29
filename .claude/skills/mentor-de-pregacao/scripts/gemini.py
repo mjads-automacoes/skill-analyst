@@ -117,7 +117,7 @@ def pedir(partes, esquema, modelo):
         if cod in (400, 404):
             raise Falha(f"PEDIDO RECUSADO ({cod}). O vídeo é público e já terminou? Resposta: {msg(r)}")
         if cod == 429 and re.search(r"per.?day|daily", json.dumps(r), re.I):
-            raise Falha("COTA DIÁRIA ESGOTADA. O que já foi assistido está salvo.")
+            raise Falha(f"COTA DIÁRIA ESGOTADA neste modelo. O que já foi assistido está salvo. {msg(r)}")
         m = re.search(r"(?:retry in |retryDelay\W+)([\d.]+)", json.dumps(r))
         espera = min(120, math.ceil(float(m[1])) + 2 if m else 30 * (tent + 1))
         if tent == TENTATIVAS - 1:
