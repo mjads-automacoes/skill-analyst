@@ -8,6 +8,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 API = os.environ.get("GEMINI_API_BASE", "https://generativelanguage.googleapis.com/v1beta")
 MODELO = "gemini-3.8-flash"  # possui plano gratuito e aceita recorte de vídeo
 PARTE = 900
+TENTATIVAS = 7
 # O cofre do ambiente troca este valor fictício pela chave real durante o envio.
 CHAVE = os.environ.get("GEMINI_API_KEY", "chave-no-cofre-do-ambiente")
 CRITERIOS = ["abertura", "estrutura", "clareza", "aplicacao_conclusao", "ritmo",
@@ -59,7 +60,7 @@ def http(metodo, caminho, corpo=None):
 
 
 def msg(r):
-    e = r.get("error") or {}
+    e = r.get("error") or (r.get("errors") or [{}])[0]
     return e.get("message", str(e)) if isinstance(e, dict) else str(e)
 
 
@@ -71,7 +72,7 @@ def pedir(partes, esquema, modelo):
     """Envia em segundo plano, aguarda e devolve o JSON da resposta."""
     corpo = {"model": modelo, "input": partes, "background": True,
              "response_format": {"type": "text", "mime_type": "application/json", "schema": esquema}}
-    for tent in range(5):
+    for tent in range(TENTATIVAS):
         cod, r = http("POST", "/interactions", corpo)
         if cod == 200:
             ident, limite, erros = r.get("id"), time.time() + 900, 0
@@ -92,8 +93,11 @@ def pedir(partes, esquema, modelo):
                             if p.get("type") == "model_output"
                             for c in p.get("content", []) if c.get("type") == "text")
             if r.get("status") not in (None, "completed"):
-                cod = (r.get("error") or {}).get("code") if isinstance(r.get("error"), dict) else None
-                if cod not in (429, 500, 503):
+                # Em segundo plano, a recusa vem com HTTP 200 e o motivo em "errors".
+                nome = str((r.get("errors") or [{}])[0].get("code", "")).lower()
+                cod = {"resource_exhausted": 429, "service_unavailable": 503, "unavailable": 503,
+                       "internal": 500, "internal_error": 500, "deadline_exceeded": 503}.get(nome)
+                if not cod:
                     raise Falha(f"O Gemini não concluiu ({r.get('status')}): {msg(r)}")
             else:
                 try:
@@ -109,10 +113,13 @@ def pedir(partes, esquema, modelo):
         if cod == 429 and re.search(r"per.?day|daily", json.dumps(r), re.I):
             raise Falha("COTA DIÁRIA ESGOTADA. O que já foi assistido está salvo.")
         m = re.search(r"(?:retry in |retryDelay\W+)([\d.]+)", json.dumps(r))
-        espera = min(120, math.ceil(float(m[1])) + 2 if m else 20 * (tent + 1))
+        espera = min(120, math.ceil(float(m[1])) + 2 if m else 30 * (tent + 1))
+        if tent == TENTATIVAS - 1:
+            break
         print(f"  aguardando {espera}s ({cod}: {msg(r)[:120]})", flush=True)
         time.sleep(espera)
-    raise Falha(f"O Gemini não respondeu após 5 tentativas: {msg(r)}")
+    raise Falha(f"O Gemini não respondeu após {TENTATIVAS} tentativas: {msg(r)} "
+                "Tente mais tarde ou, se o modelo estiver congestionado, use --modelo gemini-3.6-flash.")
 
 
 def parte_video(vid, **proc):
