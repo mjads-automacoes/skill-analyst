@@ -169,6 +169,11 @@ def info(o):
     try:
         with y.YoutubeDL(op) as d:
             i = d.extract_info(f"https://www.youtube.com/watch?v={vid}", download=False)
+            if not i.get("duration") and i.get("title"):
+                # Na nuvem o YouTube às vezes omite a duração; a busca costuma trazê-la.
+                for v in d.extract_info(f"ytsearch8:{i['title']} {i.get('uploader') or ''}", download=False)["entries"]:
+                    if v["id"] == vid:
+                        i["duration"] = v.get("duration")
     except y.utils.DownloadError as e:
         raise Falha(f"Não consegui ler os dados do vídeo ({e}). Pergunte início e fim à pessoa.")
     print(json.dumps({"id": vid, "titulo": i.get("title"), "canal": i.get("uploader"),
