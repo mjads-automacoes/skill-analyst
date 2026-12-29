@@ -6,8 +6,9 @@ Em toda análise, pesquise de novo. Os vídeos já indicados estão em `estudos`
    ```bash
    python3 "SKILL/scripts/gemini.py" buscar "busca 1" "busca 2" --ignorar ID1,ID2
    ```
+   Se o script não rodar, pesquise no próprio YouTube pelo Chrome.
 2. Use também a busca na web, para artigos de fonoaudiologia, homilética e comunicação, e para confirmar a credencial de quem ensina.
-3. Confira os finalistas lendo a transcrição de cada um com `transcricao_youtube.js`, sem chave. Se ela não estiver disponível, use descrição, página do autor ou, havendo chave do Gemini:
+3. Confira os finalistas lendo a transcrição de cada um: no Chrome, com `navegador.js`, `M.transcricao()` e `M.texto()`; na nuvem, com `transcricao_youtube.js`. Se ela não estiver disponível, use descrição, página do autor ou, havendo chave do Gemini:
    ```bash
    python3 "SKILL/scripts/gemini.py" estudar ID1 ID2 --objetivo "usar pausa após frase forte"
    ```

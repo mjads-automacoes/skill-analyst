@@ -22,12 +22,12 @@ Comece em 6 e mova a nota conforme a evidência. Acima de 8,5: pelo menos 3 evid
 | `estrutura` | 15 | Uma ideia central dita em uma frase? Transições sinalizadas? Digressões que se perdem? | transcrição |
 | `clareza` | 10 | Frases curtas, termos explicados, ilustrações concretas que servem ao ponto | transcrição |
 | `aplicacao_conclusao` | 10 | O ouvinte sabe o que fazer? Termina uma vez só, ou anuncia o fim e recomeça? | transcrição |
-| `ritmo` | 10 | Velocidade, variação e pausas de efeito | medidas e observações |
-| `expressividade_vocal` | 10 | Variação de tom e volume coerente com o conteúdo; gritos ou monotonia prolongados | observações |
-| `diccao` | 10 | Inteligibilidade; finais de frase que somem | observações (indício) |
+| `ritmo` | 10 | Velocidade, variação e pausas de efeito | medidas de voz e palavras por minuto |
+| `expressividade_vocal` | 10 | Variação de tom e volume coerente com o conteúdo; gritos ou monotonia prolongados | medidas de voz |
+| `diccao` | 10 | Inteligibilidade; finais de frase que somem | só por escuta; senão, não avaliável |
 | `fluencia` | 5 | Vícios de linguagem, reinícios, repetição involuntária | transcrição e medidas |
-| `postura_movimento` | 10 | Base estável, ombros abertos, deslocamento com propósito, apoio no púlpito | observações |
-| `gestos_olhar` | 10 | Gestos que ilustram, mãos ocupadas ou escondidas, olhar no público contra anotações | observações |
+| `postura_movimento` | 10 | Base estável, ombros abertos, deslocamento com propósito, apoio no púlpito | pranchas |
+| `gestos_olhar` | 10 | Gestos que ilustram, mãos ocupadas ou escondidas, olhar no público contra anotações | pranchas |
 
 A nota geral é a média ponderada dos critérios avaliáveis, calculada por `registro.py`.
 
